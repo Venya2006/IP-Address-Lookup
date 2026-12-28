@@ -1,0 +1,161 @@
+.report_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+  padding-top: 22px;
+  border-top: 1px solid #2a2a2a;
+}
+
+.report_ip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color:#7fffd4;
+  font-size: clamp(22px, 3.2vw, 28px);
+  font-weight: 600;
+}
+
+.card {
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  background: #0b0b0b;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 1px 3px rgba(17, 24, 39, 0.06);
+}
+.decision {
+  margin-bottom: 16px;
+  padding: 15px 20px 15px 20px;
+  border-left-width: 6px;
+  font-size: 14px;
+}
+
+.decision ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.decision_critical {
+  border-left-color:#c00f0f;
+}
+
+.decision_high {
+  border-left-color: #ff5a5a;
+}
+
+.decision_medium {
+  border-left-color: #facc15;
+}
+
+.decision_low {
+  border-left-color: #22c55e;
+}
+
+.decision_summary {
+  margin-bottom: 6px;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+
+.decision_critical .decision_summary {
+  color: #cc1313;
+}
+
+.decision_high .decision_summary {
+  color: #ff5a5a;
+}
+
+.decision_medium .decision_summary {
+  color: #facc15;
+}
+
+.decision_low .decision_summary {
+  color: #22c55e;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #7fffd4;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* Two cards side by side. */
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* A card that takes the whole row. */
+.wide {
+  grid-column: 1 / -1;
+}
+
+/* One card per row on narrow screens. */
+@media (max-width: 720px) {
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.detail {
+  padding: 20px;
+}
+
+.detail_title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.detail_list {
+  margin: 12px 0 0;
+}
+
+.detail_row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid #1f1f1f;
+  font-size: 14px;
+}
+
+.detail_label {
+  flex-shrink: 0;
+  color: #c7c7c7;
+}
+
+.detail_value {
+  min-width: 0;
+  text-align: right;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pyes {
+  background: #2a0d0d;
+  color: #ff5a5a;
+}
+
+.pno {
+  background: #1f1f1f;
+  color: #c8c8c8;
+}
+
