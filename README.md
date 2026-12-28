@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # IP Address Lookup
 
 **A Multi-Source IP Intelligence and Threat Assessment Tool**
@@ -332,3 +333,7 @@ IP Address Lookup  is intended as a learning project and an initial IP investiga
 IP Address Lookup  was developed as a cybersecurity learning project to explore IP intelligence gathering, threat assessment, API integration and security information analysis.
 
 AI tools were used to a limited extent to assist with parts of the development process.
+=======
+# IP-Address-Lookup
+A Multi-Source IP Intelligence and Threat Assessment Tool
+>>>>>>> 6ee029c4a50e02275dc71c24f37d1e75e0b2d6b4
