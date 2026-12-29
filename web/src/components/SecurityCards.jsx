@@ -38,7 +38,7 @@ function ProgressCircle({ abuseData }) {
                 transform="rotate(-90 100 100)"
             />
             <text
-                x="95"
+                x="98"
                 y="112.5"
                 textAnchor="middle"
                 fontSize="30"
