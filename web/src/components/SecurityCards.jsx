@@ -39,7 +39,7 @@ function ProgressCircle({ abuseData }) {
             />
             <text
                 x="100"
-                y="90"
+                y="115"
                 textAnchor="middle"
                 fontSize="30"
                 fontWeight="bold"
