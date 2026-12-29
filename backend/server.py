@@ -19,12 +19,30 @@ app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024
 
 
+# Render sets RENDER_EXTERNAL_HOSTNAME by itself to this service's public host name.
+ALLOWED_HOSTS = {"127.0.0.1", "localhost", os.getenv("RENDER_EXTERNAL_HOSTNAME")}
+
+# The one website allowed to call this API from a browser. On Render, set FRONTEND_URL.
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173").rstrip("/")
+
+
 @app.before_request
-def allow_local_requests_only():
-    """Blocks other websites from reaching this local API through DNS tricks."""
+def allow_known_hosts_only():
+    """Blocks requests sent under an unexpected host name (DNS tricks)."""
     host_name = request.host.rsplit(":", 1)[0]  # drop the port number
-    if host_name not in ("127.0.0.1", "localhost"):
+    if host_name not in ALLOWED_HOSTS:
         abort(403)
+
+
+@app.after_request
+def allow_frontend(response):
+    """Lets the browser accept replies when the frontend is on a different address (CORS)."""
+    if request.headers.get("Origin") == FRONTEND_URL:
+        response.headers["Access-Control-Allow-Origin"] = FRONTEND_URL
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, DELETE"
+        response.vary.add("Origin")
+    return response
 
 
 def read_json_body():

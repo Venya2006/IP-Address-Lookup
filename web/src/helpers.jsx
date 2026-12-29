@@ -1,6 +1,7 @@
 import { isValidElement } from 'react';
 
-const API_URL = import.meta.env.VITE_API_URL;
+// Empty when not set, so requests go to /api on the same address. A trailing slash is removed.
+const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 
 // Patterns to check that the typed text looks like an IP, so bad input never reaches the server.
 const IPV4_PATTERN = /^(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$/;
