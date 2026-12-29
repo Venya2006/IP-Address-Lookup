@@ -2,6 +2,9 @@
 
 **A Multi-Source IP Intelligence and Threat Assessment Tool**
 
+**Live demo:** https://ip-addresslookup.onrender.com
+
+
 IP Address Lookup is a web-based cybersecurity tool designed to simplify the investigation of IP addresses by consolidating network intelligence, geolocation data, threat intelligence and security-related information from multiple external sources into a single interface.
 
 When investigating an unfamiliar IP address, security analysts often need to consult several platforms to understand its origin, identify the network responsible for it and determine whether it has been associated with suspicious or malicious activity. Switching between these services can make the investigation process time-consuming and inconvenient.
@@ -216,8 +219,8 @@ ip-address-lookup/
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
-cd ip-address-lookup
+git clone https://github.com/Venya2006/IP-Address-Lookup.git
+cd IP-Address-Lookup
 ```
 
 ### 2. Configure API Keys
@@ -300,6 +303,40 @@ python -m unittest discover tests
 
 ---
 
+## Deployment on Render
+
+The application is deployed on Render as two services: a static site for the React frontend and a web service for the Flask backend.
+
+### Backend (Web Service)
+
+| Setting | Value |
+|---|---|
+| Root Directory | `backend` |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `gunicorn server:app --timeout 120` |
+
+| Environment Variable | Value |
+|---|---|
+| `ABUSEIPDB_API_KEY` | Your AbuseIPDB API key |
+| `VIRUSTOTAL_API_KEY` | Your VirusTotal API key |
+| `FRONTEND_URL` | `https://ip-addresslookup.onrender.com` |
+
+### Frontend (Static Site)
+
+| Setting | Value |
+|---|---|
+| Root Directory | `web` |
+| Build Command | `npm install && npm run build` |
+| Publish Directory | `dist` |
+
+| Environment Variable | Value |
+|---|---|
+| `VITE_API_URL` | The address of your backend service |
+
+`VITE_API_URL` is read when the frontend is built, so redeploy the frontend after changing it.
+
+---
+
 ## Caching and Data Handling
 
 To reduce unnecessary API requests and improve lookup efficiency, IP Address Lookup  implements local caching using SQLite.
@@ -318,7 +355,8 @@ Private IP addresses, such as `192.168.1.1`, are not submitted to external intel
 - **VirusTotal API:** The free API has a limit of four requests per minute and 500 requests per day. Its free public API is not permitted for commercial use or business workflows.
 - **AbuseIPDB API:** The free plan provides a limit of 1,000 checks per day.
 - **ip-api.com:** The free service is restricted to non-commercial use.
-- **No Authentication:** The application does not currently implement user authentication. It is intended for local use.
+- **No Authentication:** The application does not currently implement user authentication. Anyone who can reach the deployed API can run lookups, which uses the API quotas, and can add or delete notes.
+- **Temporary Storage on Render:** On Render's free plan, saved notes and cached results are lost when the backend restarts or redeploys.
 - **Third-Party Dependencies:** The accuracy and completeness of results depend on the external services and their available data.
 - **No Guarantee of Safety:** An IP address receiving a Low classification may still be associated with malicious activity that has not yet been detected or reported.
 - **Scope of Analysis:** IP Address Lookup  performs IP-based intelligence checks. It does not analyse files, URLs or domains as independent investigation targets.
