@@ -1,6 +1,6 @@
 import ipaddress
 import os
-
+import socket
 from flask import Flask, abort, jsonify, request
 
 import feeds
@@ -62,6 +62,27 @@ def parse_ip(raw_value):
     except ValueError:
         abort(400)
 
+def resolve_target(raw_value):
+    """Accepts an IP or a domain name. Returns (ip, domain); domain is None for an IP."""
+    text = str(raw_value or "").strip().rstrip(".").lower()
+    try:
+        ipaddress.ip_address(text)
+        return parse_ip(text), None
+    except ValueError:
+        pass
+    # A domain needs a dot and an ending that is not all digits.
+    if "." not in text or text.rsplit(".", 1)[1].isdigit():
+        abort(400)
+    try:
+        answers = socket.getaddrinfo(text, None, type=socket.SOCK_STREAM)
+    except (OSError, UnicodeError):
+        abort(400)
+    # Public addresses only, so a domain cannot be used to probe the server's own network.
+    addresses = [ipaddress.ip_address(answer[4][0]) for answer in answers]
+    public = sorted((a for a in addresses if a.is_global), key=lambda a: a.version)  # IPv4 first
+    if not public:
+        abort(400)
+    return str(public[0]), text
 
 def describe_address(ip):
     """What kind of address this is. Worked out locally, nothing is sent anywhere."""
@@ -140,14 +161,16 @@ def build_report(ip, source_names):
 
 @app.post("/api/analyze-ip")
 def analyze_ip():
-    ip = parse_ip(read_json_body().get("ip"))
-    return jsonify(build_report(ip, ALL_SOURCES))
+    ip, domain = resolve_target(read_json_body().get("ip"))
+    report = build_report(ip, ALL_SOURCES)
+    report["domain"] = domain
+    return jsonify(report)
 
 
 @app.post("/api/notes")
 def add_note():
     payload = read_json_body()
-    ip = parse_ip(payload.get("ip"))
+    ip, _ = resolve_target(payload.get("ip"))
     note_text = str(payload.get("text", "")).strip()[:500] 
     mark = payload.get("mark", "note")
     if not note_text or mark not in NOTE_MARKS:
@@ -174,7 +197,7 @@ def health():
 
 @app.errorhandler(400)
 def bad_request(_error):
-    return jsonify({"error": "Please enter a valid IP address."}), 400
+    return jsonify({"error": "Please enter a valid IP address or domain name."}), 400
 
 
 if __name__ == "__main__":

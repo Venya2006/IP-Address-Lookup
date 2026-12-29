@@ -19,7 +19,7 @@ export default function SearchBox({ ipInput, setIpInput, onCheck, onExample }) {
       <form className="search" onSubmit={handleSubmit}>
         <input className="search_input" value={ipInput} 
         onChange={(event) => setIpInput(event.target.value)}
-        placeholder="Enter IP address" aria-label="IP address" />
+        placeholder="Enter IP address or domain" aria-label="IP address" />
 
         <button className="btn btn-primary" type="submit">Check</button>
       </form>

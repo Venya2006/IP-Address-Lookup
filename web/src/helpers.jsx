@@ -15,6 +15,10 @@ export function looksLikeIp(text) {
   const partCount = text.split(':').length;
   return text.includes(':') && IPV6_CHARACTERS.test(text) && partCount >= 3 && partCount <= 8;
 }
+// A domain name such as google.com or news.bbc.co.uk.
+const DOMAIN_PATTERN = /^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+([a-z]{2,63}|xn--[a-z0-9-]+)$/i;
+
+export const looksLikeDomain = (text) => DOMAIN_PATTERN.test(text);
 
 export const isEmpty = (value) =>
   value === null || value === undefined || value === '' || (Array.isArray(value) && value.length === 0);

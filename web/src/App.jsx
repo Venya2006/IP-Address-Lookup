@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import SearchBox from './components/Search.jsx';
 import Report from './components/Report.jsx';
-import { looksLikeIp, callApi } from './helpers.jsx';
+import { looksLikeIp, looksLikeDomain, callApi } from './helpers.jsx';
 
 export default function App() {
   const [ipInput, setIpInput] = useState(''); 
@@ -14,8 +14,8 @@ export default function App() {
     const ip = typedValue.trim();
     setErrorMessage('');
 
-    if (!looksLikeIp(ip)) {
-      setErrorMessage('Please enter a valid IPv4 or IPv6 address.');
+    if (!looksLikeIp(ip) && !looksLikeDomain(ip)) {
+      setErrorMessage('Please enter a valid IP address or domain name.');
       return;
     }
 
@@ -45,6 +45,9 @@ export default function App() {
             onCheck={checkAddress} onExample={checkExample} />
           {errorMessage && <div className="alert">{errorMessage}</div>}
         </div>
+        {report?.domain && (
+          <p className="muted">{report.domain} resolves to {report.ipAddress}</p>
+        )}
         {report && <Report report={report} />}
       </main>
     </div>
