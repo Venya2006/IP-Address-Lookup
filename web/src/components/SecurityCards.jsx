@@ -39,7 +39,7 @@ function ProgressCircle({ abuseData }) {
             />
             <text
                 x="100"
-                y="105"
+                y="90"
                 textAnchor="middle"
                 fontSize="30"
                 fontWeight="bold"
@@ -95,7 +95,7 @@ function ProgressCircle2({ virusTotal }) {
                 fontWeight="bold"
                 fill="currentColor"
             >
-                {value}%
+                {value}
             </text>
 
             <text
