@@ -1,5 +1,7 @@
 import { isValidElement } from 'react';
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 // Patterns to check that the typed text looks like an IP, so bad input never reaches the server.
 const IPV4_PATTERN = /^(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$/;
 
@@ -48,7 +50,7 @@ export async function callApi(path, method = 'GET', body) {
   let response;
   // fetch fails only when the server cannot be reached.
   try {
-    response = await fetch(path, {
+    response = await fetch(`${API_URL}${path}`, {
       method,
       headers: body ? { 'Content-Type': 'application/json' } : undefined,
       body: body ? JSON.stringify(body) : undefined,
