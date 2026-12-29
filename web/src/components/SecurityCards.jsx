@@ -45,18 +45,9 @@ function ProgressCircle({ abuseData }) {
                 fontWeight="bold"
                 fill="currentColor"
             >
-                {value}
+                {value}%
             </text>
 
-            <text
-                x="100"
-                y="125"
-                textAnchor="middle"
-                fontSize="11"
-                fill="currentColor"
-            >
-                /100
-            </text>
         </svg>
     );
 }
@@ -104,7 +95,7 @@ function ProgressCircle2({ virusTotal }) {
                 fontWeight="bold"
                 fill="currentColor"
             >
-                {value}
+                {value}%
             </text>
 
             <text
